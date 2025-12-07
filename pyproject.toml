@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=45", "wheel", "setuptools_scm[toml]>=6.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pgvector-gpu"
+version = "0.8.0"
+description = "pgvector Python client with GPU acceleration and vector_batch support"
+readme = "README.md"
+requires-python = ">=3.7"
+license = {text = "PostgreSQL License"}
+authors = [
+    {name = "pgvector-gpu"}
+]
+keywords = ["postgresql", "vector", "database", "gpu", "cuda"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: PostgreSQL License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.7",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Database",
+]
+
+dependencies = [
+    "numpy>=1.20.0",
+]
+
+[project.optional-dependencies]
+psycopg = ["psycopg[binary]>=3.0.0"]
+psycopg2 = ["psycopg2-binary>=2.9.0"]
+asyncpg = ["asyncpg>=0.24.0"]
+django = ["django>=3.2"]
+sqlalchemy = ["sqlalchemy>=1.4"]
+peewee = ["peewee>=3.14"]
+
+[project.urls]
+Homepage = "https://github.com/pgvector/pgvector"
+Documentation = "https://github.com/pgvector/pgvector"
+Repository = "https://github.com/pgvector/pgvector"
+Issues = "https://github.com/pgvector/pgvector/issues"
+
+[tool.setuptools]
+packages = ["pgvector_gpu"]
+
+[tool.setuptools.package-data]
+"*" = ["py.typed"]
+
